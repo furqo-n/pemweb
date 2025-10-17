@@ -2,7 +2,7 @@
 session_start();
 
 $username_valid = "unnes";
-$password_valid = "admin";
+$password_valid = "apa";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = isset($_POST['username']) ? trim($_POST['username']) : '';
@@ -13,21 +13,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['login'] = [];
         }
 
-        // Jangan simpan password plaintext di session
         $_SESSION['login'][] = [
             'username' => $username,
             'login_time' => date('Y-m-d H:i:s')
         ];
 
-       // Escape output untuk mencegah XSS
        echo 'selamat datang: ' . htmlspecialchars($username, ENT_QUOTES, 'UTF-8')
            . ', anda sudah login sebanyak ' . count($_SESSION['login']) . ' kali.';
 
     echo '<br><a href="welcome.php">Go to welcome Page</a>';
-    // Tombol untuk kembali ke halaman latihan
     echo ' <a href="Latihan web 1.html" class="btn" style="background:#0d6efd;color:#fff;padding:6px 12px;border-radius:4px;text-decoration:none;margin-left:8px;">Kembali</a>';
 
-        // Tampilkan riwayat login (siapa dan jamnya)
         if (!empty($_SESSION['login'])) {
             echo '<h3>Riwayat login</h3>';
             echo '<table border="1" cellpadding="6" cellspacing="0">';
